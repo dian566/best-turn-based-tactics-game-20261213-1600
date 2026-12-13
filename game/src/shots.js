@@ -39,11 +39,12 @@ export function shotState(name) {
   if (name === 'victory') {
     s.round = 8; s.burnedRows = 3; s.kills = 5;
     s.units.filter(u => u.side === 'enemy' && u.kind !== 'lord').forEach(u => { u.hp = 0; u.counted = true; });
+    Object.assign(by('scout'), { x: 2, y: 3, hp: 11 });
     Object.assign(by('knight'), { x: 4, y: 2, hp: 9 });
     Object.assign(by('archer'), { x: 4, y: 3, hp: 10 });
+    Object.assign(by('mage'), { x: 6, y: 3, hp: 8 });
     Object.assign(by('lord'), { x: 4, y: 1, hp: 5 });
     doAttack(s, by('archer'), by('lord')); // real killing blow through the rules
-    s.log.push('All ashborn slain — the field is yours!');
     return { state: s, select: null };
   }
   return { state: s, select: null };

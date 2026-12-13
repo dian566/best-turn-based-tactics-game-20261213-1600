@@ -223,7 +223,7 @@ export function draw(ctx, s, ui, t) {
   ctx.fillStyle = s.phase === 'player' ? '#ff8c42' : '#5a4a6a';
   ctx.beginPath(); ctx.roundRect(btn.x, btn.y, btn.w, btn.h, 12); ctx.fill();
   ctx.fillStyle = '#1c0f08'; ctx.font = '900 22px system-ui'; ctx.textAlign = 'center';
-  ctx.fillText(s.phase === 'player' ? 'END TURN  (E)' : 'ASHBORN MOVING…', btn.x + btn.w / 2, btn.y + 36);
+  ctx.fillText(s.phase === 'player' ? 'END TURN  (E)' : s.phase === 'enemy' ? 'ASHBORN MOVING…' : 'PLAY AGAIN  (R)', btn.x + btn.w / 2, btn.y + 36);
   ctx.textAlign = 'left';
   ctx.fillStyle = '#cbb8e8'; ctx.font = '600 14px system-ui';
   ctx.fillText('Mouse: select → move → attack · Arrows+Enter · Tab next hero · R restart', 36, 700);
